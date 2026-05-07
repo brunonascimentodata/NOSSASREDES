@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canais Oficiais VIP</title>
+
+  <style>
+    :root {
+      --vip-blue: #1d1d2f;
+      --vip-red: #b22222;
+      --vip-light: #f5f7fb;
+      --carbuy-red: #ff0707;
+      --linkedin-blue: #0a66c2;
+      --text-main: #171923;
+      --text-muted: #667085;
+      --white: #ffffff;
+      --card-border: rgba(29, 29, 47, 0.12);
+      --shadow: 0 18px 45px rgba(20, 24, 40, 0.12);
+      --shadow-hover: 0 24px 70px rgba(20, 24, 40, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(178, 34, 34, 0.14), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(29, 29, 47, 0.16), transparent 36%),
+        linear-gradient(135deg, #ffffff 0%, #f4f6fb 50%, #ffffff 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 18px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1240px;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 30px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(178, 34, 34, 0.13);
+    }
+
+    .hero::after {
+      content: "VIP";
+      position: absolute;
+      right: 34px;
+      bottom: -16px;
+      font-size: 118px;
+      font-weight: 900;
+      color: rgba(29, 29, 47, 0.045);
+      letter-spacing: -8px;
+      pointer-events: none;
+    }
+
+    .header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 34px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(178, 34, 34, 0.08);
+      color: var(--vip-red);
+      border: 1px solid rgba(178, 34, 34, 0.12);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vip-red);
+      box-shadow: 0 0 0 5px rgba(178, 34, 34, 0.12);
+    }
+
+    h1 {
+      color: var(--vip-blue);
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 740px;
+      color: var(--text-muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .brand-mark {
+      min-width: 112px;
+      height: 92px;
+      border-radius: 26px;
+      background: var(--white);
+      border: 1px solid rgba(29, 29, 47, 0.08);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 40px rgba(29, 29, 47, 0.1);
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cards {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 265px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(29, 29, 47, 0.04), rgba(178, 34, 34, 0.08));
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(178, 34, 34, 0.38);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-content,
+    .card-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      background: var(--vip-light);
+      color: var(--vip-blue);
+      overflow: hidden;
+    }
+
+    .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .icon.logo-vip {
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 47, 0.08);
+      padding: 8px;
+    }
+
+    .icon.logo-carbuy {
+      width: 96px;
+      background: var(--carbuy-red);
+      border-radius: 18px;
+      padding: 6px;
+    }
+
+    .card.instagram .icon {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+    }
+
+    .card.blog .icon {
+      background: rgba(178, 34, 34, 0.1);
+      color: var(--vip-red);
+    }
+
+    .card.linkedin .icon {
+      background: var(--linkedin-blue);
+      color: #fff;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--vip-blue);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(29, 29, 47, 0.08);
+      color: var(--vip-blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--vip-red);
+      color: #fff;
+      font-size: 18px;
+      transition: transform 0.22s ease;
+      flex: 0 0 auto;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 26px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    @media (max-width: 1180px) {
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 26px 18px;
+        border-radius: 24px;
+      }
+
+      .header {
+        flex-direction: column;
+        margin-bottom: 24px;
+      }
+
+      .brand-mark {
+        width: 100px;
+        height: 74px;
+        min-width: 100px;
+        border-radius: 22px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 220px;
+      }
+
+      .hero::after {
+        font-size: 78px;
+        right: 20px;
+        bottom: -10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="titulo-canais">
+      <header class="header">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Canais oficiais
+          </div>
+
+          <h1 id="titulo-canais">Acesse os canais VIP</h1>
+          <p class="subtitle">
+            Encontre rapidamente os principais canais oficiais da VIP Leilões e Carbuy em um só lugar.
+          </p>
+        </div>
+
+        <div class="brand-mark" aria-hidden="true">
+          <img src="assets/logo-vip.jpg" alt="VIP Leilões" />
+        </div>
+      </header>
+
+      <section class="cards" aria-label="Lista de canais oficiais VIP">
+        <a class="card instagram" href="https://www.instagram.com/vipleiloes/" target="_blank" rel="noopener noreferrer">
+          <div class="card-content">
+            <div class="icon" aria-hidden="true">◎</div>
+            <h2>Instagram VIP</h2>
+            <p>Acompanhe novidades, conteúdos, bastidores, comunicados e campanhas oficiais da VIP Leilões.</p>
+          </div>
+          <div class="card-footer">
+            <span>@vipleiloes</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card vip" href="https://www.vipleiloes.com.br/" target="_blank" rel="noopener noreferrer">
+          <div class="card-content">
+            <div class="icon logo-vip" aria-hidden="true">
+              <img src="assets/logo-vip.jpg" alt="" />
+            </div>
+            <h2>Site VIP Leilões</h2>
+            <p>Acesse o portal oficial para consultar leilões, lotes, agenda, informações e oportunidades disponíveis.</p>
+          </div>
+          <div class="card-footer">
+            <span>vipleiloes.com.br</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card blog" href="https://blog.vipleiloes.com.br/" target="_blank" rel="noopener noreferrer">
+          <div class="card-content">
+            <div class="icon" aria-hidden="true">✎</div>
+            <h2>Blog VIP</h2>
+            <p>Conteúdos, dicas, notícias e materiais educativos sobre leilões, mercado e compra inteligente.</p>
+          </div>
+          <div class="card-footer">
+            <span>blog.vipleiloes.com.br</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card linkedin" href="https://www.linkedin.com/company/vip-leil%C3%B5es/?viewAsMember=true" target="_blank" rel="noopener noreferrer">
+          <div class="card-content">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn">
+                <path fill="currentColor" d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.54V9H7.1v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+              </svg>
+            </div>
+            <h2>LinkedIn VIP</h2>
+            <p>Acompanhe publicações institucionais, novidades corporativas, vagas, eventos e atualizações da VIP Leilões.</p>
+          </div>
+          <div class="card-footer">
+            <span>LinkedIn oficial</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card carbuy" href="https://www.carbuy.com.br/conta/entrar" target="_blank" rel="noopener noreferrer">
+          <div class="card-content">
+            <div class="icon logo-carbuy" aria-hidden="true">
+              <img src="assets/logo-carbuy.png" alt="" />
+            </div>
+            <h2>Carbuy</h2>
+            <p>Acesse a plataforma Carbuy para entrar na conta, consultar recursos e seguir os fluxos disponíveis.</p>
+          </div>
+          <div class="card-footer">
+            <span>carbuy.com.br</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </section>
+
+      <p class="footer-note">Desenvolvido para acesso rápido na intranet VIP.</p>
+    </section>
+  </main>
+</body>
+</html>
